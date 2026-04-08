@@ -1,0 +1,1655 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+
+/* ══════════════════════════════════════════════════════════
+   DESIGN TOKENS — Lyzr brand (identical to Jazon / Jeff)
+══════════════════════════════════════════════════════════ */
+#cognis-page {
+  --bg:      #ebe5dc;
+  --fg:      #2a1f1a;
+  --deep:    #1e1610;
+  --deeper:  #160f0b;
+  --primary: #6b4c4c;
+  --primary2:#8a6060;
+  --muted:   #6b5e52;
+  --border:  #d4cbc0;
+  --cream:   #f2ede8;
+  --rose:    hsl(4,55%,65%);
+  --green:   hsl(140,65%,52%);
+  --serif:  'Playfair Display', Georgia, serif;
+  --sans:   'DM Sans', system-ui, sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+  --sh1: 0 2px 16px rgba(40,20,10,.06);
+  --sh2: 0 8px 32px rgba(40,20,10,.09);
+  --sh3: 0 20px 64px rgba(40,20,10,.13);
+  --sh4: 0 40px 100px rgba(40,20,10,.18);
+  --r:   14px;
+  --rL:  22px;
+  --rXL: 36px;
+  --out:   cubic-bezier(.22,1,.36,1);
+  --inout: cubic-bezier(.4,0,.2,1);
+}
+
+/* ── BASE ───────────────────────────────────────────────── */
+#cognis-page *,#cognis-page *::before,#cognis-page *::after{box-sizing:border-box;margin:0;padding:0}
+/* html scroll handled by JS */
+#cognis-page{font-family:var(--sans);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.65}
+#cognis-page h1,#cognis-page h2,#cognis-page h3,#cognis-page h4{font-family:var(--serif)!important;font-weight:300!important;line-height:1.1!important;color:var(--fg)!important}
+#cognis-page a{text-decoration:none;color:inherit}
+#cognis-page img{max-width:100%;height:auto;display:block}
+#cognis-page ::selection{background:rgba(107,76,76,.2)}
+
+/* ── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes cognis-fadeUp  {from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes cognis-fadeIn  {from{opacity:0}to{opacity:1}}
+@keyframes cognis-floatUp {0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes cognis-floatB  {0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(.4deg)}}
+@keyframes cognis-pulse   {0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.92)}}
+@keyframes cognis-bounce  {0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@keyframes cognis-ticker  {0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes cognis-countUp {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── SCROLL REVEAL ──────────────────────────────────────── */
+#cognis-page .rv{opacity:0;transition:opacity .8s var(--out),transform .8s var(--out)}
+#cognis-page .rv.rv-up{transform:translateY(30px)}
+#cognis-page .rv.rv-left{transform:translateX(-28px)}
+#cognis-page .rv.rv-right{transform:translateX(28px)}
+#cognis-page .rv.rv-scale{transform:scale(.93)}
+#cognis-page .rv.rv-fade{transform:none}
+#cognis-page .rv.on{opacity:1;transform:none}
+#cognis-page .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+#cognis-page .d4{transition-delay:.32s}.d5{transition-delay:.40s}.d6{transition-delay:.48s}
+
+/* ── LAYOUT ─────────────────────────────────────────────── */
+#cognis-page .wrap{max-width:1180px;margin:0 auto;padding:0 36px}
+#cognis-page .wrap-narrow{max-width:800px;margin:0 auto;padding:0 36px}
+#cognis-page .eyebrow{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-family:var(--sans);margin-bottom:14px}
+#cognis-page .eyebrow.light{color:var(--rose)}
+#cognis-page .eyebrow.primary{color:var(--primary)}
+#cognis-page .sec-title{font-size:clamp(1.8rem,2.8vw,2.65rem)!important;letter-spacing:-.022em!important;line-height:1.1!important;color:var(--fg)!important}
+#cognis-page .sec-title em{font-style:italic!important;color:var(--primary)!important}
+#cognis-page .sec-title.white{color:#fff!important}
+#cognis-page .sec-title.white em{color:var(--rose)!important}
+#cognis-page .rule{width:32px;height:2px;background:var(--primary);border-radius:9999px;margin:20px 0}
+
+/* ── BUTTONS (Jazon style) ──────────────────────────────── */
+#cognis-page .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:9999px;font-size:13px;font-weight:500;letter-spacing:.02em;font-family:var(--sans);cursor:pointer;border:none;transition:all .3s var(--inout);white-space:nowrap}
+#cognis-page .btn svg{width:14px;height:14px;flex-shrink:0;transition:transform .25s}
+#cognis-page .btn:hover svg{transform:translateX(3px)}
+#cognis-page .btn.primary{background:var(--primary);color:var(--cream)}
+#cognis-page .btn.primary:hover{background:var(--primary2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(107,76,76,.35)}
+#cognis-page .btn.outline{background:transparent;color:var(--fg);border:1.5px solid var(--border)}
+#cognis-page .btn.outline:hover{background:var(--primary);color:var(--cream);border-color:var(--primary);transform:translateY(-2px)}
+#cognis-page .btn.ghost{background:rgba(255,255,255,.07);color:rgba(242,237,232,.78);border:1.5px solid rgba(255,255,255,.11)}
+#cognis-page .btn.ghost:hover{background:var(--cream);color:var(--deep);border-color:var(--cream);transform:translateY(-2px)}
+#cognis-page .btn.lg{padding:16px 40px;font-size:14px}
+#cognis-page .btn.mono{font-family:var(--mono);font-size:12px;letter-spacing:0}
+
+/* ══════════════════════════════════════════════════════════
+   NAVBAR — identical to Jazon/Jeff (full-page, 3 states)
+══════════════════════════════════════════════════════════ */
+#cognis-nav{position:fixed;top:0;left:0;right:0;z-index:9999!important;transition:all .5s var(--inout)}
+#cognis-nav.on-hero{background:transparent;border-bottom:1px solid transparent}
+#cognis-nav.on-dark{background:rgba(30,22,16,.88);backdrop-filter:blur(48px);border-bottom:1px solid rgba(255,255,255,.05)}
+#cognis-nav.on-light{background:rgba(235,229,220,.9);backdrop-filter:blur(48px);border-bottom:1px solid rgba(212,203,192,.3);box-shadow:var(--sh1)}
+#cognis-nav .nav-inner{max-width:1180px;margin:0 auto;padding:0 36px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+#cognis-nav .nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#cognis-nav .nav-logobox{width:28px;height:28px;border-radius:8px;background:var(--primary);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+#cognis-nav .nav-logo:hover #cognis-nav .nav-logobox{transform:rotate(8deg) scale(1.1)}
+#cognis-nav .nav-logobox svg{color:var(--cream)}
+#cognis-nav .nav-brand{font-size:15px;font-weight:700;letter-spacing:-.025em;font-family:var(--serif)}
+#cognis-nav .nav-sep{width:1px;height:16px;background:currentColor;opacity:.2;margin:0 4px}
+#cognis-nav .nav-product{font-size:12px;opacity:.55}
+#cognis-nav .nav-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:cognis-pulse 2.4s infinite;margin-left:2px}
+#cognis-nav .nav-links{display:flex;align-items:center;gap:24px}
+#cognis-nav .nav-links a{font-size:12px;font-weight:500;opacity:.55;transition:opacity .25s}
+#cognis-nav .nav-links a:hover,#cognis-nav .nav-links a.active{opacity:1}
+#cognis-nav.on-hero .nav-brand,#cognis-nav.on-dark #cognis-nav .nav-brand{color:#fff}
+#cognis-nav.on-hero .nav-links a,#cognis-nav.on-dark #cognis-nav .nav-links a{color:rgba(255,255,255,.6)}
+#cognis-nav.on-light #cognis-nav .nav-brand{color:var(--fg)}
+#cognis-nav.on-light #cognis-nav .nav-links a{color:var(--muted)}
+
+/* ══════════════════════════════════════════════════════════
+   HERO — dark cinematic split
+══════════════════════════════════════════════════════════ */
+#cognis-page .hero{position:relative!important;min-height:100vh!important;background:var(--deeper)!important;display:grid!important;grid-template-columns:1fr 1fr!important;overflow:hidden!important}
+#cognis-page .hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+#cognis-page .hero-orb.a{top:-5%;left:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(107,76,76,.22),transparent 60%);animation:cognis-floatUp 9s ease-in-out infinite}
+#cognis-page .hero-orb.b{bottom:-10%;right:30%;width:580px;height:580px;background:radial-gradient(circle,rgba(160,82,45,.12),transparent 60%);animation:cognis-floatB 11s ease-in-out infinite 2s}
+#cognis-page .hero-noise{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+#cognis-page .hero-fade{position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent,var(--deeper))}
+
+/* Left col */
+#cognis-page .hero-l{display:flex;flex-direction:column;justify-content:center;padding:140px 56px 100px 72px;position:relative;z-index:1;border-right:1px solid rgba(255,255,255,.05)}
+#cognis-page .hero-badge{display:inline-flex;align-items:center;gap:10px;padding:6px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:9999px;margin-bottom:32px;animation:cognis-fadeIn .7s both}
+#cognis-page .hero-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:cognis-pulse 2.4s infinite}
+#cognis-page .hero-badge span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+#cognis-page .hero-h1{font-size:clamp(2.6rem,5vw,5.4rem)!important;color:#fff!important;letter-spacing:-.04em!important;line-height:.98!important;margin-bottom:22px!important;animation:cognis-fadeUp .9s .08s both}
+#cognis-page .hero-h1 em{font-style:italic!important;color:var(--rose)!important}
+#cognis-page .hero-tagline{font-size:19px;font-family:var(--serif);font-style:italic;color:rgba(255,255,255,.38);margin-bottom:18px;animation:cognis-fadeUp .8s .16s both}
+#cognis-page .hero-desc{font-size:14.5px;color:rgba(255,255,255,.4);line-height:1.92;max-width:420px;margin-bottom:32px;animation:cognis-fadeUp .8s .22s both}
+#cognis-page .hero-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:36px;animation:cognis-fadeUp .7s .28s both}
+#cognis-page .hero-pill{padding:5px 13px;border-radius:9999px;font-size:11px;font-weight:500;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.38);transition:all .25s;cursor:default}
+#cognis-page .hero-pill.hot{border-color:rgba(107,76,76,.5);color:var(--rose);background:rgba(107,76,76,.1)}
+#cognis-page .hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;animation:cognis-fadeUp .7s .34s both}
+#cognis-page .hero-meta{display:flex;align-items:center;gap:14px;animation:cognis-fadeIn .7s .5s both;flex-wrap:wrap}
+#cognis-page .hero-meta a,.hero-meta span{font-size:11px;color:rgba(255,255,255,.22);letter-spacing:.02em}
+#cognis-page .hero-meta a:hover{color:var(--rose)}
+#cognis-page .hero-meta-sep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.15)}
+
+/* Right col */
+#cognis-page .hero-r{position:relative!important;display:flex!important;flex-direction:column!important;gap:14px!important;padding:140px 56px 100px 48px!important;z-index:1!important}
+#cognis-page .hero-ghost{position:absolute;bottom:-5%;right:-2%;font-family:var(--serif);font-size:clamp(140px,20vw,280px);font-weight:300;color:rgba(255,255,255,.025);line-height:1;letter-spacing:-.08em;pointer-events:none;user-select:none}
+
+/* ★ HERO STAT GRID — big visible developer numbers */
+#cognis-page .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:var(--rL);overflow:hidden;border:1px solid rgba(255,255,255,.08);animation:cognis-fadeUp .8s .42s both}
+#cognis-page .hstat{padding:20px 22px!important;background:rgba(255,255,255,.04)!important;display:flex!important;flex-direction:column!important;gap:4px!important;transition:background .3s;position:relative;overflow:hidden;cursor:default}
+#cognis-page .hstat:hover{background:rgba(255,255,255,.07)}
+#cognis-page .hstat::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,var(--primary),var(--rose));opacity:0;transition:opacity .3s}
+#cognis-page .hstat:hover::before{opacity:1}
+#cognis-page .hstat-icon{color:rgba(255,255,255,.28);margin-bottom:4px}
+#cognis-page .hstat-icon svg{width:14px;height:14px}
+#cognis-page .hstat-val{font-family:var(--mono)!important;font-size:1.8rem!important;font-weight:500!important;line-height:1!important;letter-spacing:-.03em!important;color:rgba(255,255,255,.88)!important}
+#cognis-page .hstat-val.accent{color:var(--rose)!important}
+#cognis-page .hstat-key{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--mono)}
+#cognis-page .hstat-sub{font-size:10px;color:rgba(255,255,255,.22);line-height:1.4;margin-top:2px}
+
+/* Code window */
+#cognis-page .cwin{border-radius:var(--rL)!important;overflow:hidden!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:0 28px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)!important;animation:cognis-fadeUp .8s .55s both;display:block!important;visibility:visible!important;opacity:1!important}
+#cognis-page .cwin-bar{background:rgba(255,255,255,.05)!important;border-bottom:1px solid rgba(255,255,255,.06)!important;padding:11px 16px!important;display:flex!important;align-items:center!important;gap:7px!important}
+#cognis-page .cdot{width:10px;height:10px;border-radius:50%}
+#cognis-page .cdot.r{background:#ff5f56}.cdot.y{background:#ffbd2e}.cdot.g{background:#27c93f}
+#cognis-page .cwin-fname{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.25);margin-left:8px}
+#cognis-page .cwin-body{background:#0a0706!important;padding:22px 24px!important;overflow-x:auto!important;display:block!important}
+#cognis-page .cwin-body pre{font-family:var(--mono)!important;font-size:12px!important;line-height:2.05!important;color:#d4c4b0!important;background:transparent!important;border:none!important;padding:0!important;margin:0!important;white-space:pre!important;overflow:visible!important;word-wrap:normal!important}
+#cognis-page .kw{color:var(--rose)!important;font-weight:500!important;background:none!important}
+#cognis-page .fn{color:#82cfea!important;background:none!important}
+#cognis-page .st{color:#b8d89a!important;background:none!important}
+#cognis-page .cm{color:#3a2e2a!important;font-style:italic!important;background:none!important}
+#cognis-page .hl{background:rgba(107,76,76,.14)!important;display:block!important;border-left:2px solid var(--rose)!important;padding-left:8px!important;margin-left:-8px!important;width:calc(100% + 8px)!important}
+#cognis-page .cwin-foot{background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.05);padding:10px 16px;display:flex;gap:7px;flex-wrap:wrap}
+#cognis-page .ctag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:9999px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:var(--mono)}
+#cognis-page .ctag svg{width:9px;height:9px}
+#cognis-page .ctag.speed{background:rgba(107,76,76,.22);color:var(--rose);border:1px solid rgba(107,76,76,.4)}
+#cognis-page .ctag.tag{background:rgba(255,255,255,.05);color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.08)}
+
+#cognis-page .hero-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:4px;animation:cognis-fadeIn 1.4s 1.8s both;opacity:0}
+#cognis-page .hero-scroll span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.18)}
+#cognis-page .hero-scroll svg{color:rgba(255,255,255,.18);animation:cognis-bounce 2s ease-in-out infinite}
+
+@media(max-width:960px){
+  #cognis-page .hero{grid-template-columns:1fr;min-height:auto}
+  #cognis-page .hero-l{padding:130px 28px 60px;border-right:none}
+  #cognis-page .hero-r{padding:32px 28px 80px;border-top:1px solid rgba(255,255,255,.05)}
+  #cognis-page .hero-ghost{display:none}
+}
+
+/* ── MARQUEE ────────────────────────────────────────────── */
+#cognis-page .ticker{overflow:hidden;background:var(--cream);border-bottom:1px solid var(--border);padding:14px 0}
+#cognis-page .ticker-track{display:flex;animation:cognis-ticker 60s linear infinite;width:max-content}
+#cognis-page .ticker-item{display:inline-flex;align-items:center;gap:9px;padding:0 30px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+#cognis-page .ticker-item svg{width:12px;height:12px;color:var(--primary);opacity:.7}
+
+/* ══════════════════════════════════════════════════════════
+   §1  WHAT IS COGNIS
+   Warm background. Centered headline. 4 stat cards (2×2).
+   Pipeline diagram (dark card). Callout.
+══════════════════════════════════════════════════════════ */
+#cognis-page .s-what{padding:120px 0 100px;background:var(--bg);position:relative;overflow:hidden}
+#cognis-page .what-bg{position:absolute;top:-60px;right:-60px;font-family:var(--mono);font-size:clamp(160px,22vw,380px);font-weight:400;color:rgba(107,76,76,.04);line-height:1;pointer-events:none;user-select:none}
+#cognis-page .what-head{text-align:center;max-width:620px;margin:0 auto 64px;padding:0 24px;position:relative;z-index:1}
+#cognis-page .what-eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px}
+#cognis-page .what-eyebrow::before,.what-eyebrow::after{content:'';width:36px;height:1px;background:var(--primary);opacity:.4}
+#cognis-page .what-eyebrow span{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--primary);font-family:var(--sans)}
+#cognis-page .what-h2{font-size:clamp(2rem,3.8vw,3.5rem)!important;letter-spacing:-.03em!important;line-height:1.06!important;margin-bottom:16px!important;color:var(--fg)!important}
+#cognis-page .what-h2 em{font-style:italic!important;color:var(--primary)!important}
+#cognis-page .what-p{font-size:15px;color:var(--muted);line-height:1.9}
+
+/* 2×2 stat cards */
+#cognis-page .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:1100px;margin:0 auto 52px;padding:0 36px;border-radius:var(--rXL);overflow:hidden}
+#cognis-page .stat-card{padding:36px 32px;background:var(--cream);transition:background .4s var(--out);position:relative;overflow:hidden}
+#cognis-page .stat-card:nth-child(1){border-radius:var(--rXL) 0 0 0}
+#cognis-page .stat-card:nth-child(2){border-radius:0 var(--rXL) 0 0}
+#cognis-page .stat-card:nth-child(3){border-radius:0 0 0 var(--rXL)}
+#cognis-page .stat-card:nth-child(4){border-radius:0 0 var(--rXL) 0}
+#cognis-page .stat-card:hover{background:var(--border)}
+#cognis-page .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--rose))}
+#cognis-page .sc-icon{width:38px;height:38px;border-radius:11px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:rgba(255,255,255,.5);transition:all .3s}
+#cognis-page .stat-card:hover .sc-icon{border-color:var(--primary);background:rgba(107,76,76,.06)}
+#cognis-page .sc-icon svg{width:16px;height:16px;color:var(--primary)}
+#cognis-page .sc-number{font-family:var(--mono);font-size:clamp(2rem,3.2vw,2.8rem);font-weight:400;color:var(--fg);letter-spacing:-.04em;line-height:1;margin-bottom:6px}
+#cognis-page .sc-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--primary);margin-bottom:7px;font-family:var(--sans)}
+#cognis-page .sc-desc{font-size:13px;color:var(--muted);line-height:1.72}
+
+/* Pipeline — unique developer data-flow */
+#cognis-page .pipeline-wrap{max-width:1100px;margin:0 auto 48px;padding:0 36px}
+#cognis-page .pipeline{background:var(--deep);border-radius:var(--rXL);padding:44px;position:relative;overflow:hidden}
+/* Grid background */
+#cognis-page .pipeline::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:28px 28px;border-radius:var(--rXL);pointer-events:none}
+#cognis-page .pl-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;position:relative;z-index:1}
+#cognis-page .pl-title{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.25);font-family:var(--mono);display:flex;align-items:center;gap:8px}
+#cognis-page .pl-title-dot{width:6px;height:6px;border-radius:50%;background:var(--rose);animation:cognis-pulse 2s infinite}
+#cognis-page .pl-note{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.18)}
+/* 4 nodes in a row */
+#cognis-page .pl-track{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr;align-items:center;gap:0;position:relative;z-index:1}
+/* Connector between nodes */
+#cognis-page .pl-connector{display:flex;flex-direction:column;align-items:center;gap:4px}
+#cognis-page .pl-conn-line{display:flex;align-items:center;gap:0;width:100%}
+#cognis-page .pl-conn-dash{flex:1;height:1.5px;background:linear-gradient(90deg,rgba(107,76,76,.4),rgba(196,99,86,.6))}
+#cognis-page .pl-conn-arrow{color:var(--rose);flex-shrink:0}
+#cognis-page .pl-conn-label{font-family:var(--mono);font-size:9px;color:rgba(255,255,255,.18);letter-spacing:.06em}
+/* Node */
+#cognis-page .pl-node{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:var(--rL);padding:22px 16px;text-align:center;transition:all .45s var(--out);cursor:default}
+#cognis-page .pl-node:hover{background:rgba(255,255,255,.07);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4);border-color:rgba(107,76,76,.35)}
+#cognis-page .pl-node.active{background:rgba(107,76,76,.15);border-color:rgba(107,76,76,.5)}
+#cognis-page .pl-node-top{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+#cognis-page .pl-num{font-family:var(--mono);font-size:9px;font-weight:500;color:rgba(255,255,255,.3);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:2px 6px;letter-spacing:.04em}
+#cognis-page .pl-node.active .pl-num{background:rgba(107,76,76,.3);color:var(--rose);border-color:rgba(107,76,76,.4)}
+#cognis-page .pl-icon{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;transition:all .35s;margin:0 auto 12px}
+#cognis-page .pl-node:hover .pl-icon{border-color:rgba(107,76,76,.45)}
+#cognis-page .pl-node.active .pl-icon{border-color:var(--rose);background:rgba(107,76,76,.2)}
+#cognis-page .pl-icon svg{width:16px;height:16px;color:rgba(255,255,255,.55)}
+#cognis-page .pl-node.active .pl-icon svg{color:var(--rose)}
+#cognis-page .pl-node-title{font-size:12.5px!important;font-weight:600!important;color:rgba(255,255,255,.75)!important;margin-bottom:10px!important;font-family:var(--sans)!important}
+#cognis-page .pl-node.active .pl-node-title{color:#fff!important}
+#cognis-page .pl-items{list-style:none;text-align:left}
+#cognis-page .pl-items li{display:flex;align-items:flex-start;gap:5px;font-family:var(--mono);font-size:9.5px;color:rgba(255,255,255,.3);padding:2px 0;line-height:1.5}
+#cognis-page .pl-node.active .pl-items li{color:rgba(255,255,255,.55)}
+#cognis-page .pl-items li svg{width:9px;height:9px;color:rgba(107,76,76,.6);flex-shrink:0;margin-top:3px}
+#cognis-page .pl-node.active .pl-items li svg{color:var(--rose)}
+/* Pipeline footer stats */
+#cognis-page .pl-footer{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:18px;position:relative;z-index:1}
+#cognis-page .pl-fstat{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px}
+#cognis-page .pl-fstat-icon{width:28px;height:28px;border-radius:8px;background:rgba(107,76,76,.15);border:1px solid rgba(107,76,76,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#cognis-page .pl-fstat-icon svg{width:13px;height:13px;color:var(--rose)}
+#cognis-page .pl-fstat-v{font-family:var(--mono);font-size:11.5px;font-weight:500;color:rgba(255,255,255,.65);margin-bottom:2px}
+#cognis-page .pl-fstat-l{font-size:10px;color:rgba(255,255,255,.25)}
+/* Callout */
+#cognis-page .callout-wrap{max-width:1100px;margin:0 auto;padding:0 36px}
+#cognis-page .callout{border-left:3px solid var(--primary);background:var(--cream);padding:18px 22px;border-radius:0 var(--r) var(--r) 0;display:flex;align-items:flex-start;gap:14px;box-shadow:var(--sh1)}
+#cognis-page .callout-icon-box{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#cognis-page .callout-icon-box svg{width:16px;height:16px;color:var(--primary)}
+#cognis-page .callout-label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--primary);margin-bottom:5px;font-family:var(--sans)}
+#cognis-page .callout-text{font-size:13.5px;color:var(--fg);line-height:1.8}
+#cognis-page .callout-text strong{color:var(--primary)}
+
+@media(max-width:768px){
+  #cognis-page .stat-grid{grid-template-columns:1fr;padding:0 20px;border-radius:var(--rL)}
+  #cognis-page .stat-card{border-radius:0!important}
+  #cognis-page .pl-track{grid-template-columns:1fr;gap:8px}
+  #cognis-page .pl-connector{flex-direction:row;justify-content:flex-start;padding:0}
+  #cognis-page .pl-conn-label{display:none}
+  #cognis-page .pl-footer{grid-template-columns:1fr;gap:6px}
+  #cognis-page .pipeline-wrap,.callout-wrap{padding:0 20px}
+}
+
+/* ══════════════════════════════════════════════════════════
+   §2  MEMORY TYPES — dark horizontal bands
+   Each band = full-width row with number + content
+══════════════════════════════════════════════════════════ */
+#cognis-page .s-mem{background:var(--deep)}
+#cognis-page .mem-header{padding:80px 36px 0;max-width:1180px;margin:0 auto}
+#cognis-page .mband{display:grid;grid-template-columns:240px 1fr;border-bottom:1px solid rgba(255,255,255,.05);transition:background .5s var(--out);cursor:default;position:relative}
+#cognis-page .mband:last-of-type{border-bottom:none}
+#cognis-page .mband:hover{background:rgba(255,255,255,.025)}
+/* Left accent line on hover */
+#cognis-page .mband::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .4s}
+#cognis-page .mband.st:hover::before{background:rgba(91,141,217,.7)}
+#cognis-page .mband.lt:hover::before{background:var(--rose)}
+#cognis-page .mband.se:hover::before{background:rgba(92,170,111,.7)}
+#cognis-page .mband-left{padding:56px 44px;border-right:1px solid rgba(255,255,255,.05)}
+#cognis-page .mband-num{font-family:var(--mono);font-size:clamp(52px,7vw,84px);font-weight:400;line-height:.9;letter-spacing:-.04em;margin-bottom:8px}
+#cognis-page .mband.st .mband-num{color:rgba(91,141,217,.35)}
+#cognis-page .mband.lt .mband-num{color:rgba(107,76,76,.4)}
+#cognis-page .mband.se .mband-num{color:rgba(92,170,111,.35)}
+#cognis-page .mband-type{font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-family:var(--mono)}
+#cognis-page .mband.st .mband-type{color:rgba(91,141,217,.5)}
+#cognis-page .mband.lt .mband-type{color:rgba(107,76,76,.45)}
+#cognis-page .mband.se .mband-type{color:rgba(92,170,111,.45)}
+#cognis-page .mband-right{padding:56px 56px 56px 48px}
+#cognis-page .mband-title{font-size:clamp(1.4rem,2.2vw,2rem)!important;font-weight:300!important;color:#fff!important;margin-bottom:12px!important;letter-spacing:-.02em!important;line-height:1.15!important}
+#cognis-page .mband-desc{font-size:13.5px;color:rgba(255,255,255,.36);line-height:1.9;max-width:580px;margin-bottom:20px}
+#cognis-page .mband-tags{display:flex;flex-wrap:wrap;gap:7px}
+#cognis-page .mtag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:9999px;font-size:10.5px;font-weight:500;border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.32)}
+#cognis-page .mtag svg{width:10px;height:10px}
+/* Callout inside dark section */
+#cognis-page .mem-callout-wrap{padding:40px 36px 64px;max-width:1180px;margin:0 auto}
+#cognis-page .mem-callout{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-left:3px solid var(--primary);padding:20px 24px;border-radius:0 var(--rL) var(--rL) 0;display:flex;align-items:flex-start;gap:14px}
+#cognis-page .mem-callout-icon{width:36px;height:36px;border-radius:10px;background:rgba(107,76,76,.2);border:1px solid rgba(107,76,76,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#cognis-page .mem-callout-icon svg{width:16px;height:16px;color:var(--rose)}
+#cognis-page .mem-callout-label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--rose);margin-bottom:5px;font-family:var(--sans)}
+#cognis-page .mem-callout-text{font-size:13.5px;color:rgba(255,255,255,.44);line-height:1.8}
+#cognis-page .mem-callout-text strong{color:rgba(255,255,255,.72)}
+@media(max-width:768px){
+  #cognis-page .mband{grid-template-columns:1fr}
+  #cognis-page .mband-left{padding:36px 28px 0;border-right:none;border-bottom:1px solid rgba(255,255,255,.05)}
+  #cognis-page .mband-right{padding:24px 28px 40px}
+  #cognis-page .mem-header{padding:64px 20px 0}
+  #cognis-page .mem-callout-wrap{padding:28px 20px 48px}
+}
+
+/* ══════════════════════════════════════════════════════════
+   §3  QUICKSTART — cream, split grid
+══════════════════════════════════════════════════════════ */
+#cognis-page .s-quick{padding:120px 0 100px;background:var(--cream);position:relative;overflow:hidden}
+#cognis-page .quick-bg{position:absolute;bottom:-80px;left:-60px;font-family:var(--mono);font-size:clamp(120px,18vw,300px);font-weight:400;color:rgba(107,76,76,.04);line-height:1;pointer-events:none;user-select:none}
+#cognis-page .quick-grid{max-width:1180px!important;margin:0 auto!important;padding:0 36px!important;display:grid!important;grid-template-columns:1fr 1.2fr!important;gap:72px!important;align-items:start!important;position:relative!important;z-index:1!important}
+#cognis-page .quick-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+#cognis-page .quick-eyebrow::before{content:'';width:22px;height:1px;background:var(--primary)}
+#cognis-page .quick-eyebrow span{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--primary);font-family:var(--sans)}
+#cognis-page .quick-h2{font-size:clamp(2rem,3.4vw,3.4rem)!important;letter-spacing:-.035em!important;line-height:1.06!important;margin-bottom:14px!important;color:var(--fg)!important}
+#cognis-page .quick-h2 em{font-style:italic!important;color:var(--primary)!important}
+#cognis-page .quick-p{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:44px}
+/* Step list */
+#cognis-page .steps{display:flex;flex-direction:column;border-left:1px solid var(--border);padding-left:28px}
+#cognis-page .step{padding:20px 0;position:relative;cursor:default}
+#cognis-page .step::before{content:'';position:absolute;left:-33px;top:24px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--border);background:var(--cream);transition:all .4s}
+#cognis-page .step:hover::before{border-color:var(--primary);background:var(--primary)}
+#cognis-page .step-num{font-family:var(--mono);font-size:9.5px;font-weight:500;color:var(--primary);letter-spacing:.14em;margin-bottom:5px;display:block;opacity:.7}
+#cognis-page .step-title{font-size:15px!important;font-weight:600!important;color:var(--fg)!important;margin-bottom:5px!important}
+#cognis-page .step-desc{font-size:13px;color:var(--muted);line-height:1.75}
+/* Terminal */
+#cognis-page .terminal{border-radius:var(--rXL)!important;overflow:hidden!important;border:1px solid rgba(107,76,76,.2)!important;box-shadow:var(--sh3)!important;position:sticky!important;top:90px!important;display:block!important;visibility:visible!important;opacity:1!important}
+#cognis-page .term-bar{background:var(--primary)!important;padding:12px 18px!important;display:flex!important;align-items:center!important;gap:8px!important}
+#cognis-page .term-dots{display:flex;gap:6px}
+#cognis-page .tdot{width:10px;height:10px;border-radius:50%}
+#cognis-page .tdot.r{background:rgba(255,255,255,.25)!important}#cognis-page .tdot.y{background:rgba(255,255,255,.35)!important}#cognis-page .tdot.g{background:rgba(255,255,255,.5)!important}
+#cognis-page .tfile{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.45);margin-left:8px}
+#cognis-page .term-body{background:#0c0807!important;padding:26px!important;overflow-x:auto!important;display:block!important}
+#cognis-page .term-body pre{font-family:var(--mono)!important;font-size:11.5px!important;line-height:2.05!important;color:#d4c4b0!important;background:transparent!important;border:none!important;padding:0!important;margin:0!important;white-space:pre!important;overflow:visible!important;word-wrap:normal!important;display:block!important}
+#cognis-page .term-foot{background:var(--bg);border-top:1px solid var(--border);padding:12px 18px;display:flex;flex-wrap:wrap;gap:7px}
+#cognis-page .tpill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:9999px;border:1px solid var(--border);background:rgba(255,255,255,.5);font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:.04em;font-family:var(--mono)}
+#cognis-page .tpill svg{width:10px;height:10px;color:var(--primary)}
+@media(max-width:900px){.quick-grid{grid-template-columns:1fr;gap:48px;padding:0 20px}.terminal{position:static}}
+
+/* ══════════════════════════════════════════════════════════
+   §4  BENCHMARKS — deeper dark, big charts
+══════════════════════════════════════════════════════════ */
+#cognis-page .s-bench{padding:120px 0 100px;background:var(--deeper);position:relative;overflow:hidden}
+#cognis-page .bench-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(107,76,76,.1),transparent 55%);pointer-events:none}
+#cognis-page .bench-inner{max-width:1180px;margin:0 auto;padding:0 36px;position:relative;z-index:1}
+#cognis-page .bench-label{display:flex;align-items:center;gap:12px;margin-bottom:52px}
+#cognis-page .bench-label span{font-size:10px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(107,76,76,.55);font-family:var(--mono);white-space:nowrap}
+#cognis-page .bench-label-line{flex:1;height:1px;background:rgba(255,255,255,.06)}
+#cognis-page .bench-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:52px;align-items:end}
+#cognis-page .bench-h2{font-size:clamp(2rem,3.2vw,3rem)!important;font-weight:300!important;color:#fff!important;line-height:1.06!important;letter-spacing:-.03em!important}
+#cognis-page .bench-h2 em{font-style:italic!important;color:var(--rose)!important}
+#cognis-page .bench-sub{font-size:13.5px;color:rgba(255,255,255,.3);line-height:1.88;max-width:400px}
+/* Chart cards */
+#cognis-page .bench-charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px}
+#cognis-page .bchart{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--rL);padding:30px;transition:border-color .3s}
+#cognis-page .bchart:hover{border-color:rgba(107,76,76,.3)}
+#cognis-page .bch-title{font-family:var(--serif)!important;font-size:1.1rem!important;font-weight:300!important;color:rgba(255,255,255,.85)!important;margin-bottom:4px!important}
+#cognis-page .bch-sub{font-size:11px;color:rgba(255,255,255,.22);margin-bottom:20px;font-style:italic}
+#cognis-page .bch-legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+#cognis-page .bleg{display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,.4)}
+#cognis-page .bleg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+#cognis-page .bch-rows{display:flex;flex-direction:column;gap:15px}
+#cognis-page .bch-row-label{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:6px;font-family:var(--mono)}
+#cognis-page .bar-set{display:flex;flex-direction:column;gap:4px}
+#cognis-page .bar-row{display:flex;align-items:center;gap:8px}
+#cognis-page .bar-track{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:9999px;overflow:hidden}
+#cognis-page .bar-fill{height:100%;border-radius:9999px;width:0;transition:width 1.6s var(--out)}
+#cognis-page .bar-fill.cog{background:linear-gradient(90deg,var(--primary),var(--rose))}
+#cognis-page .bar-fill.s1{background:rgba(91,141,217,.55)}
+#cognis-page .bar-fill.s2{background:rgba(92,170,111,.55)}
+#cognis-page .bar-fill.s3{background:rgba(155,127,212,.55)}
+#cognis-page .bar-val{font-family:var(--mono);font-size:10px;font-weight:500;min-width:44px;text-align:right}
+#cognis-page .bar-val.cog{color:var(--rose)}
+#cognis-page .bar-val.oth{color:rgba(255,255,255,.26)}
+/* Bench CTA */
+#cognis-page .bench-cta{padding:30px 36px;border:1px solid rgba(107,76,76,.2);border-radius:var(--rL);background:rgba(107,76,76,.07);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+#cognis-page .bench-cta h3{font-family:var(--serif)!important;font-size:1.3rem!important;font-weight:300!important;color:#fff!important;margin-bottom:5px!important}
+#cognis-page .bench-cta h3 em{font-style:italic!important;color:var(--rose)!important}
+#cognis-page .bench-cta p{font-size:12.5px;color:rgba(255,255,255,.32);line-height:1.75;max-width:400px}
+@media(max-width:900px){.bench-inner{padding:0 20px}.bench-charts{grid-template-columns:1fr}.bench-head{grid-template-columns:1fr}}
+/* ══ BENCHMARK ADDITIONS ═══════════════════════════════════════════════════ */
+#cognis-page .bench-legend{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:24px}
+#cognis-page .bleg{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:500;color:rgba(255,255,255,.5)}
+#cognis-page .bleg-swatch{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+#cognis-page .bleg-swatch.c0{background:linear-gradient(135deg,var(--primary),var(--rose))}
+#cognis-page .bleg-swatch.c1{background:rgba(91,141,217,.8)}
+#cognis-page .bleg-swatch.c2{background:rgba(92,170,111,.8)}
+#cognis-page .bleg-swatch.c3{background:rgba(155,127,212,.8)}
+#cognis-page .bench-tabs{display:flex;gap:4px;padding:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:9999px;margin-bottom:32px;width:fit-content}
+#cognis-page .btab{padding:9px 26px;border-radius:9999px;font-size:12px;font-weight:600;letter-spacing:.04em;font-family:var(--mono);cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.38);transition:all .3s var(--out)}
+#cognis-page .btab.active{background:var(--primary);color:#fff;box-shadow:0 4px 16px rgba(107,76,76,.4)}
+#cognis-page .btab:not(.active):hover{color:rgba(255,255,255,.7);background:rgba(255,255,255,.05)}
+#cognis-page .bench-panel{display:none}
+#cognis-page .bench-panel.active{display:block;animation:cognis-fadeIn .35s ease both}
+#cognis-page .gbar-wrap{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:var(--rL);padding:32px;margin-bottom:16px;transition:border-color .3s}
+#cognis-page .gbar-wrap:hover{border-color:rgba(107,76,76,.3)}
+#cognis-page .gbar-title{font-family:var(--serif)!important;font-size:1.05rem!important;font-weight:300!important;color:rgba(255,255,255,.82)!important;margin-bottom:3px!important}
+#cognis-page .gbar-sub{font-size:10px;color:rgba(255,255,255,.2);font-style:italic;margin-bottom:28px;font-family:var(--mono)}
+#cognis-page .gbar-group{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+#cognis-page .gbar-group:last-child{border-bottom:none;padding-bottom:0}
+#cognis-page .gbar-group:first-child{padding-top:0}
+#cognis-page .gbar-group-label{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;font-family:var(--mono);display:flex;align-items:center;gap:8px}
+#cognis-page .gbar-win{display:inline-flex;align-items:center;gap:3px;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(107,76,76,.22);color:var(--rose);border:1px solid rgba(107,76,76,.4);border-radius:9999px;padding:2px 7px;font-family:var(--mono)}
+#cognis-page .gbar-rows{display:flex;flex-direction:column;gap:5px}
+#cognis-page .gbar-row{display:flex;align-items:center;gap:10px}
+#cognis-page .gbar-row-name{font-size:10px;color:rgba(255,255,255,.35);width:130px;flex-shrink:0;font-weight:500}
+#cognis-page .gbar-track{flex:1;height:10px;background:rgba(255,255,255,.05);border-radius:9999px;overflow:hidden}
+#cognis-page .gbar-fill{height:100%;border-radius:9999px;width:0;transition:width 1.5s cubic-bezier(.22,1,.36,1)}
+#cognis-page .gbar-fill.c0{background:linear-gradient(90deg,var(--primary),var(--rose))}
+#cognis-page .gbar-fill.c1{background:linear-gradient(90deg,rgba(61,111,187,.7),rgba(91,141,217,.9))}
+#cognis-page .gbar-fill.c2{background:linear-gradient(90deg,rgba(62,140,81,.7),rgba(92,170,111,.9))}
+#cognis-page .gbar-fill.c3{background:linear-gradient(90deg,rgba(125,97,182,.7),rgba(155,127,212,.9))}
+#cognis-page .gbar-val{font-family:var(--mono);font-size:10.5px;font-weight:600;min-width:52px;text-align:right;letter-spacing:-.01em}
+#cognis-page .gbar-val.c0{color:var(--rose)}
+#cognis-page .gbar-val.c1{color:rgba(91,141,217,.9)}
+#cognis-page .gbar-val.c2{color:rgba(92,170,111,.9)}
+#cognis-page .gbar-val.c3{color:rgba(155,127,212,.9)}
+#cognis-page .bench-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+#cognis-page .bstat-pill{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px 18px;transition:border-color .25s,background .25s}
+#cognis-page .bstat-pill:hover{border-color:rgba(107,76,76,.3);background:rgba(107,76,76,.06)}
+#cognis-page .bstat-val{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:#fff;letter-spacing:-.03em;line-height:1}
+#cognis-page .bstat-val span{color:var(--rose)}
+#cognis-page .bstat-key{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:5px;font-family:var(--mono)}
+#cognis-page .bstat-src{font-size:9px;color:rgba(255,255,255,.16);margin-top:3px;font-family:var(--mono)}
+#cognis-page .bench-charts{display:none!important}
+@media(max-width:900px){
+  #cognis-page .gbar-row-name{width:80px;font-size:9px}
+  #cognis-page .bench-tabs{width:100%}
+  #cognis-page .btab{flex:1;text-align:center;padding:8px 10px;font-size:11px}
+  #cognis-page .bench-stats-row{grid-template-columns:1fr 1fr}
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   §5  COMPARISON TABLE — warm bg, primary-color header
+══════════════════════════════════════════════════════════ */
+#cognis-page .s-cmp{padding:120px 0 100px;background:var(--bg);overflow:hidden}
+#cognis-page .cmp-inner{max-width:1180px;margin:0 auto;padding:0 36px}
+#cognis-page .cmp-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:52px}
+/* Primary colour heading */
+#cognis-page .cmp-h2{font-size:clamp(2rem,3.2vw,3rem)!important;font-weight:300!important;color:var(--primary)!important;line-height:1.05!important;letter-spacing:-.03em!important}
+#cognis-page .cmp-h2 em{font-style:italic!important;color:var(--fg)!important}
+#cognis-page .cmp-sub{font-size:14px;color:var(--muted);line-height:1.88;max-width:360px}
+#cognis-page .tbl-wrap{border-radius:var(--rXL);overflow:hidden;border:1px solid var(--border);box-shadow:var(--sh2)}
+#cognis-page .ctbl{width:100%;border-collapse:collapse;font-size:13px}
+/* Warm primary gradient header (NOT black) */
+#cognis-page .ctbl thead tr{background:linear-gradient(135deg,var(--primary) 0%,var(--primary2) 100%)}
+#cognis-page .ctbl thead th{padding:18px 20px;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);text-align:left;font-family:var(--sans)}
+#cognis-page .ctbl thead th.cog-col{color:#fff}
+#cognis-page .ctbl thead th:not(:first-child){border-left:1px solid rgba(255,255,255,.08)}
+#cognis-page .ctbl tbody tr{border-bottom:1px solid var(--border);transition:background .2s}
+#cognis-page .ctbl tbody tr:last-child{border-bottom:none}
+#cognis-page .ctbl tbody tr:hover{background:rgba(107,76,76,.04)}
+#cognis-page .ctbl tbody tr:nth-child(even){background:rgba(235,229,220,.3)}
+#cognis-page .ctbl tbody tr:nth-child(even):hover{background:rgba(107,76,76,.04)}
+#cognis-page .ctbl td{padding:14px 20px;vertical-align:middle;color:var(--fg)}
+#cognis-page .ctbl td:not(:first-child){border-left:1px solid rgba(212,203,192,.25)}
+#cognis-page .ctbl td.cog-col{background:rgba(107,76,76,.04)}
+#cognis-page .ctbl td:first-child{color:var(--muted);font-size:12.5px;font-weight:500}
+#cognis-page .tbadge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:9999px;font-size:11px;font-weight:600}
+#cognis-page .tbadge svg{width:10px;height:10px;flex-shrink:0}
+#cognis-page .tbadge.best{background:var(--primary);color:#fff}
+#cognis-page .tbadge.good{color:#2e7d32;background:rgba(46,125,50,.07);border:1px solid rgba(46,125,50,.18)}
+#cognis-page .tbadge.mid{color:#c67c00;background:rgba(198,124,0,.06);border:1px solid rgba(198,124,0,.16)}
+#cognis-page .tbadge.bad{color:#c62828;background:rgba(198,40,40,.05);border:1px solid rgba(198,40,40,.14)}
+#cognis-page .tbadge.pri{color:var(--primary);background:rgba(107,76,76,.07);border:1px solid rgba(107,76,76,.18)}
+@media(max-width:768px){.cmp-inner{padding:0 20px}.cmp-head{grid-template-columns:1fr}.tbl-wrap{overflow-x:auto}}
+
+/* ══════════════════════════════════════════════════════════
+   §6  PLATFORM — cream bg, split
+══════════════════════════════════════════════════════════ */
+#cognis-page .s-plat{padding:120px 0 100px;background:var(--cream);position:relative;overflow:hidden}
+#cognis-page .plat-bg{position:absolute;bottom:-60px;right:-60px;font-family:var(--mono);font-size:clamp(100px,14vw,220px);font-weight:400;color:rgba(107,76,76,.04);line-height:1;pointer-events:none;user-select:none}
+#cognis-page .plat-grid{max-width:1180px;margin:0 auto;padding:0 36px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;position:relative;z-index:1}
+#cognis-page .plat-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+#cognis-page .plat-eyebrow::before{content:'';width:22px;height:1px;background:var(--primary)}
+#cognis-page .plat-eyebrow span{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--primary);font-family:var(--sans)}
+#cognis-page .plat-h2{font-size:clamp(1.9rem,2.8vw,3rem)!important;font-weight:300!important;letter-spacing:-.03em!important;line-height:1.1!important;margin-bottom:18px!important;color:var(--fg)!important}
+#cognis-page .plat-h2 em{font-style:italic!important;color:var(--primary)!important}
+#cognis-page .plat-p{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:16px}
+#cognis-page .plat-p strong{color:var(--primary)}
+#cognis-page .plat-callout{padding:18px 22px;border-radius:var(--r);background:var(--bg);border:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;margin-top:24px}
+#cognis-page .plat-callout-icon{width:32px;height:32px;border-radius:9px;background:rgba(107,76,76,.08);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#cognis-page .plat-callout-icon svg{width:14px;height:14px;color:var(--primary)}
+#cognis-page .pc-label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--primary);margin-bottom:4px;font-family:var(--sans)}
+#cognis-page .pc-text{font-size:13px;color:var(--muted);line-height:1.75}
+#cognis-page .pc-text strong{color:var(--primary)}
+/* Provider cards */
+#cognis-page .prov-list{display:flex;flex-direction:column;gap:12px}
+#cognis-page .pcard{border-radius:var(--rL);padding:18px 22px;display:flex;align-items:center;gap:14px;border:1.5px solid transparent;transition:all .38s var(--out);background:rgba(255,255,255,.65)}
+#cognis-page .pcard:hover{transform:translateX(5px);box-shadow:var(--sh2)}
+#cognis-page .pcard.def{border-color:rgba(107,76,76,.28);background:var(--bg)}
+#cognis-page .pcard-icon{width:40px;height:40px;border-radius:11px;border:1px solid var(--border);background:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s}
+#cognis-page .pcard:hover .pcard-icon{border-color:var(--primary);background:rgba(107,76,76,.06)}
+#cognis-page .pcard-icon svg{width:16px;height:16px;color:var(--primary)}
+#cognis-page .pcard-name{font-size:14px;font-weight:600;color:var(--fg);margin-bottom:2px}
+#cognis-page .pcard-desc{font-size:12px;color:var(--muted);line-height:1.55}
+#cognis-page .pcard-badge{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:9999px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:var(--sans)}
+#cognis-page .pcard-badge.def{background:rgba(107,76,76,.1);color:var(--primary);border:1px solid rgba(107,76,76,.22)}
+#cognis-page .pcard-badge.rdy{background:rgba(46,125,50,.07);color:#2e7d32;border:1px solid rgba(46,125,50,.18)}
+#cognis-page .pcard-badge.set{background:var(--border);color:var(--muted);border:1px solid var(--border)}
+@media(max-width:900px){.plat-grid{grid-template-columns:1fr;gap:48px;padding:0 20px}}
+
+/* ══════════════════════════════════════════════════════════
+   §7  CTA — deeper dark, atmospheric
+══════════════════════════════════════════════════════════ */
+#cognis-page .s-cta{padding:140px 0 160px;background:var(--deeper);position:relative;overflow:hidden;text-align:center}
+#cognis-page .cta-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(107,76,76,.15),transparent 60%);pointer-events:none}
+#cognis-page .cta-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;border:1px solid rgba(255,255,255,.03);pointer-events:none}
+#cognis-page .cta-ring2{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:900px;border-radius:50%;border:1px solid rgba(255,255,255,.02);pointer-events:none}
+#cognis-page .cta-inner{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 36px}
+#cognis-page .cta-icon{font-size:64px;font-family:var(--serif);font-weight:300;color:rgba(107,76,76,.2);line-height:1;margin-bottom:24px;display:block}
+#cognis-page .cta-h{font-size:clamp(2.4rem,5vw,4rem);font-weight:300;color:#fff;line-height:1.02;letter-spacing:-.04em;margin-bottom:20px}
+#cognis-page .cta-h em{font-style:italic;color:var(--rose)}
+#cognis-page .cta-p{font-size:15px;color:rgba(255,255,255,.35);line-height:1.9;margin-bottom:44px;max-width:480px;margin-left:auto;margin-right:auto}
+#cognis-page .cta-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px}
+#cognis-page .cta-note{font-size:11px;color:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-family:var(--mono)}
+#cognis-page .cta-note svg{width:11px;height:11px;opacity:.35}
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+#cognis-page .footer{background:var(--bg);padding:44px 0;border-top:1px solid var(--border)}
+#cognis-page .footer-in{max-width:1180px;margin:0 auto;padding:0 36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+#cognis-page .footer-brand{display:flex;align-items:center;gap:10px}
+#cognis-page .footer-mark{width:22px;height:22px;border-radius:6px;background:var(--primary);display:flex;align-items:center;justify-content:center}
+#cognis-page .footer-mark svg{color:var(--cream);width:10px;height:10px}
+#cognis-page .footer-name{font-size:14px;font-family:var(--serif);font-weight:300;color:var(--fg)}
+#cognis-page .footer-x{font-size:11px;color:rgba(42,31,26,.2);margin:0 4px}
+#cognis-page .footer-copy{font-size:11px;color:rgba(107,94,82,.4)}
+#cognis-page .footer-links{display:flex;gap:20px}
+#cognis-page .footer-links a{font-size:11px;color:rgba(107,94,82,.45);transition:color .25s}
+#cognis-page .footer-links a:hover{color:var(--primary)}
+@media(max-width:768px){.footer-in{padding:0 20px;flex-direction:column;text-align:center}.footer-brand,.footer-links{justify-content:center}}
+
+/* ── GLOBAL RESPONSIVE ──────────────────────────────────── */
+@media(max-width:768px){
+  #cognis-page .wrap,.wrap-narrow{padding:0 20px}
+  #cognis-nav .nav-links{display:none}
+  #cognis-nav .nav-inner{padding:0 20px}
+}
+
+/* ══ HERO STAT GRID — below code window ════════════════════════════════════ */
+#cognis-page .hsgrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-radius:var(--rL);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.07);
+  margin-top:12px;
+  box-shadow:0 8px 32px rgba(0,0,0,.35);
+}
+#cognis-page .hsc{
+  padding:22px 22px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  position:relative;
+  background:rgba(255,255,255,.03);
+  transition:background .25s;
+  cursor:default;
+}
+#cognis-page .hsc:hover{background:rgba(255,255,255,.06)}
+/* Cell borders */
+#cognis-page .hsc:nth-child(1){border-right:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+#cognis-page .hsc:nth-child(2){border-bottom:1px solid rgba(255,255,255,.06)}
+#cognis-page .hsc:nth-child(3){border-right:1px solid rgba(255,255,255,.06)}
+/* Top accent strip per cell */
+#cognis-page .hsc::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  opacity:.7;
+  transition:opacity .25s;
+}
+#cognis-page .hsc:hover::before{opacity:1}
+#cognis-page .hsc-rose::before  {background:linear-gradient(90deg,var(--primary),var(--rose))}
+#cognis-page .hsc-blue::before  {background:linear-gradient(90deg,#3a7bd5,#5b8dd9)}
+#cognis-page .hsc-amber::before {background:linear-gradient(90deg,#b8860b,#e8b865)}
+#cognis-page .hsc-green::before {background:linear-gradient(90deg,#276749,var(--green))}
+/* Icon */
+#cognis-page .hsc-ico{
+  width:26px;height:26px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:12px;
+  opacity:.4;
+  transition:opacity .25s;
+}
+#cognis-page .hsc:hover .hsc-ico{opacity:.7}
+#cognis-page .hsc-ico svg{width:14px;height:14px;stroke:currentColor}
+#cognis-page .hsc-rose  .hsc-ico{color:var(--rose)}
+#cognis-page .hsc-blue  .hsc-ico{color:#5b8dd9}
+#cognis-page .hsc-amber .hsc-ico{color:#e8b865}
+#cognis-page .hsc-green .hsc-ico{color:var(--green)}
+/* Value */
+#cognis-page .hsc-val{
+  font-family:var(--mono);
+  font-size:clamp(1.55rem,2.2vw,2rem);
+  font-weight:500;
+  line-height:1;
+  letter-spacing:-.035em;
+  margin-bottom:6px;
+}
+#cognis-page .hsc-rose  .hsc-val{color:var(--rose)}
+#cognis-page .hsc-blue  .hsc-val{color:rgba(255,255,255,.88)}
+#cognis-page .hsc-amber .hsc-val{color:rgba(255,255,255,.88)}
+#cognis-page .hsc-green .hsc-val{color:rgba(255,255,255,.88)}
+/* Key label */
+#cognis-page .hsc-key{
+  font-size:8.5px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-family:var(--mono);
+  margin-bottom:5px;
+}
+#cognis-page .hsc-rose  .hsc-key{color:rgba(201,106,90,.6)}
+#cognis-page .hsc-blue  .hsc-key{color:rgba(91,141,217,.6)}
+#cognis-page .hsc-amber .hsc-key{color:rgba(232,184,101,.55)}
+#cognis-page .hsc-green .hsc-key{color:rgba(74,222,128,.5)}
+/* Sub text */
+#cognis-page .hsc-sub{
+  font-size:10.5px;
+  color:rgba(255,255,255,.22);
+  line-height:1.5;
+  letter-spacing:.01em;
+}
+@media(max-width:960px){
+  #cognis-page .hsgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  #cognis-page .hsgrid{grid-template-columns:1fr}
+  #cognis-page .hsc:nth-child(1),.hsc:nth-child(3){border-right:none}
+  #cognis-page .hsc:nth-child(1),.hsc:nth-child(2),.hsc:nth-child(3){border-bottom:1px solid rgba(255,255,255,.06)}
+}
+
+</style>
+<div id="cognis-page">
+<!-- ══════════════════════ §0 HERO ═════════════════════════ -->
+<section class="hero">
+  <div class="hero-orb a"></div>
+  <div class="hero-orb b" id="cognis-hero-orb-b"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-fade"></div>
+
+  <!-- LEFT: copy -->
+  <div class="hero-l">
+    <div class="hero-badge r rv-fade d1">
+      <span class="hero-badge-dot"></span>
+      <span>Lyzr · Memory Infrastructure · 2026</span>
+    </div>
+    <h1 class="hero-h1">Meet <em>Cognis</em></h1>
+    <p class="hero-tagline">Your AI's memory upgrade.</p>
+    <p class="hero-desc">Cognis is Lyzr's production-grade memory layer for AI agents — giving every agent the ability to recall what matters, update knowledge on the fly, and stay consistent across every conversation, session, and deployment.</p>
+    <div class="hero-pills rv rv-fade d2">
+      <span class="hero-pill hot">Hybrid Search</span>
+      <span class="hero-pill hot">Zero Infrastructure</span>
+      <span class="hero-pill">Smart Extraction</span>
+      <span class="hero-pill">Open Source</span>
+      <span class="hero-pill">pip install lyzr-cognis</span>
+    </div>
+    <div class="hero-btns">
+      <a href="https://studio.lyzr.ai" class="btn primary lg">Try in Agent Studio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="https://github.com/Lyzr-Cognis/cognis" target="_blank" class="btn ghost lg">View on GitHub →</a>
+    </div>
+    <div class="hero-meta rv rv-fade d4">
+      <span>lyzr.ai</span>
+      <span class="hero-meta-sep"></span>
+      <a href="https://github.com/Lyzr-Cognis/cognis" target="_blank">github.com/Lyzr-Cognis/cognis</a>
+      <span class="hero-meta-sep"></span>
+      <a href="https://docs.lyzr.ai/lyzr-adk/memory/cognis-overview" target="_blank">docs.lyzr.ai</a>
+    </div>
+  </div>
+
+  <!-- RIGHT: stat grid + code -->
+  <div class="hero-r">
+    <div class="hero-ghost">✦</div>
+
+    <!-- ★ LARGE VISIBLE STAT GRID — developer-grade monospace numbers -->
+    <div class="hero-stats" id="hero-stats" style="display:none">
+      <div class="hstat">
+        <div class="hstat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="hstat-val accent">#1</div>
+        <div class="hstat-key">Benchmark Rank</div>
+        <div class="hstat-sub">LongMemEval SS-User Recall</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div class="hstat-val">3</div>
+        <div class="hstat-key">Dependencies</div>
+        <div class="hstat-sub">Qdrant · SQLite FTS5 · LLM key</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="hstat-val">~500ms</div>
+        <div class="hstat-key">Search Latency</div>
+        <div class="hstat-sub">Hybrid Vector + BM25</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <div class="hstat-val">6</div>
+        <div class="hstat-key">API Methods</div>
+        <div class="hstat-sub">add · get · search · delete · context · clear</div>
+      </div>
+    </div>
+
+    <!-- Code window -->
+    <div class="cwin">
+      <div class="cwin-bar">
+        <div class="cdot r"></div><div class="cdot y"></div><div class="cdot g"></div>
+        <span class="cwin-fname">quickstart.py</span>
+      </div>
+      <div class="cwin-body">
+        <pre><span class="cm"># pip install lyzr-cognis</span>
+
+<span class="hl"><span class="kw">from</span> cognis <span class="kw">import</span> Cognis</span>
+<span class="hl">m = <span class="fn">Cognis</span>(<span class="st">owner_id</span>=<span class="st">"user_1"</span>)</span>
+<span class="hl">m.<span class="fn">add</span>([{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"I love sushi and I work at Google"</span>}])</span>
+
+<span class="cm"># Semantic + keyword hybrid search</span>
+results = m.<span class="fn">search</span>(<span class="st">"What are the user's food preferences?"</span>)
+context = m.<span class="fn">get_context</span>(messages)</pre>
+      </div>
+      <div class="cwin-foot">
+        <div class="ctag speed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>~500ms</div>
+        <div class="ctag tag">MIT License</div>
+        <div class="ctag tag">30KB wheel</div>
+        <div class="ctag tag">6 methods</div>
+      </div>
+    </div>
+
+    <!-- ★ STAT QUAD — below quickstart.py ──────────────────────── -->
+    <div class="hsgrid">
+
+      <!-- Cell 1: Benchmark Rank — rose accent -->
+      <div class="hsc hsc-rose">
+        <div class="hsc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <div class="hsc-val">#1</div>
+        <div class="hsc-key">Benchmark Rank</div>
+        <div class="hsc-sub">LongMemEval SS-User Recall</div>
+      </div>
+
+      <!-- Cell 2: Dependencies — blue accent -->
+      <div class="hsc hsc-blue">
+        <div class="hsc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+        </div>
+        <div class="hsc-val">3</div>
+        <div class="hsc-key">Dependencies</div>
+        <div class="hsc-sub">Qdrant &middot; SQLite FTS5 &middot; LLM key</div>
+      </div>
+
+      <!-- Cell 3: Search Latency — amber accent -->
+      <div class="hsc hsc-amber">
+        <div class="hsc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <div class="hsc-val"> <300ms </div>
+        <div class="hsc-key">Search Latency</div>
+        <div class="hsc-sub">Hybrid Vector + BM25</div>
+      </div>
+
+      <!-- Cell 4: API Methods — green accent -->
+      <div class="hsc hsc-green">
+        <div class="hsc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 12h8M12 8v8"/>
+          </svg>
+        </div>
+        <div class="hsc-val">6</div>
+        <div class="hsc-key">API Methods</div>
+        <div class="hsc-sub">add &middot; get &middot; search &middot; delete &middot; context &middot; clear</div>
+      </div>
+
+    </div><!-- /hsgrid -->
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+</section>
+
+<!-- TICKER ─────────────────────────────────────────────── -->
+<div class="ticker">
+  <div class="ticker-track" id="cognis-ticker">
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Hybrid Vector + BM25</span>
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Matryoshka Embeddings</span>
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Reciprocal Rank Fusion</span>
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>SQLite FTS5</span>
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>ADD / UPDATE / DELETE</span>
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>13 Memory Categories</span>
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>owner + agent + session</span>
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>LongMemEval #1</span>
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>MIT Open Source</span>
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7"/></svg>CrewAI Compatible</span>
+    <span class="ticker-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Smart Extraction</span>
+  </div>
+</div>
+
+<!-- ══════════ §1  WHAT IS COGNIS ══════════════════════════ -->
+<section class="s-what" id="what">
+  <div class="what-bg" aria-hidden="true">01</div>
+  <!-- Centered headline -->
+  <div class="what-head">
+    <div class="what-eyebrow rv rv-fade d1"><span>01 · What is Cognis?</span></div>
+    <h2 class="what-h2 rv rv-up d2">Memory that actually<br><em>works</em> for agents</h2>
+    <p class="what-p rv rv-up d3">Most AI agents forget everything after a session ends. Cognis fixes that. It's a lightweight Python library that gives any AI agent persistent memory — extracting facts from conversations, storing them intelligently, and surfacing the right context at the right moment. Everything runs in-process, on the user's machine — no cloud, no setup, no infrastructure.</p>
+  </div>
+
+  <!-- 2×2 stat cards -->
+  <div class="stat-grid">
+    <div class="stat-card rv rv-up d1">
+      <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+      <div class="sc-number">3</div>
+      <div class="sc-label">Dependencies Only</div>
+      <div class="sc-desc">Qdrant local + SQLite FTS5 + an LLM API key. That's it. No Docker, no servers.</div>
+    </div>
+    <div class="stat-card rv rv-up d2">
+      <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div>
+      <div class="sc-number">13</div>
+      <div class="sc-label">Memory Categories</div>
+      <div class="sc-desc">Facts auto-tagged across 13 categories — identity, work, preferences, hobbies and more.</div>
+    </div>
+    <div class="stat-card rv rv-up d3">
+      <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <div class="sc-number">~500ms</div>
+      <div class="sc-label">Search Speed</div>
+      <div class="sc-desc">Hybrid vector + BM25 search responds in ~500ms — fast enough for real-time agents.</div>
+    </div>
+    <div class="stat-card rv rv-up d4">
+      <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="sc-number">100%</div>
+      <div class="sc-label">SS-User Recall</div>
+      <div class="sc-desc">Top score on LongMemEval's user state benchmark, outperforming all competitors.</div>
+    </div>
+  </div>
+
+  <!-- ★ PIPELINE DIAGRAM — developer data-flow on dark bg -->
+  <div class="pipeline-wrap rv rv-scale d2">
+    <div class="pipeline">
+      <div class="pl-header">
+        <div class="pl-title">
+          <span class="pl-title-dot"></span>
+          How Cognis Extracts &amp; Stores Memories
+        </div>
+        <div class="pl-note">// data pipeline</div>
+      </div>
+      <div class="pl-track">
+        <!-- Node 1 -->
+        <div class="pl-node">
+          <div class="pl-node-top"><span class="pl-num">01</span></div>
+          <div class="pl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="pl-node-title">Messages</div>
+          <ul class="pl-items">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>User + assistant turns</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>Any conversation thread</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>Structured chat format</li>
+          </ul>
+        </div>
+        <!-- Connector 1 -->
+        <div class="pl-connector">
+          <div class="pl-conn-line">
+            <div class="pl-conn-dash"></div>
+            <div class="pl-conn-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 1l6 4-6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="pl-conn-label">input</div>
+        </div>
+        <!-- Node 2 (active) -->
+        <div class="pl-node active">
+          <div class="pl-node-top"><span class="pl-num">02</span></div>
+          <div class="pl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386z"/></svg></div>
+          <div class="pl-node-title">LLM Extraction</div>
+          <ul class="pl-items">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>Pulls atomic facts</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>Auto-categorizes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>ADD / UPDATE / DELETE</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>Name-aware context</li>
+          </ul>
+        </div>
+        <!-- Connector 2 -->
+        <div class="pl-connector">
+          <div class="pl-conn-line">
+            <div class="pl-conn-dash"></div>
+            <div class="pl-conn-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 1l6 4-6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="pl-conn-label">parse</div>
+        </div>
+        <!-- Node 3 -->
+        <div class="pl-node">
+          <div class="pl-node-top"><span class="pl-num">03</span></div>
+          <div class="pl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <div class="pl-node-title">Extracted Facts</div>
+          <ul class="pl-items">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>[identity] name is Alice</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>[work] works at Google</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>[preference] likes sushi</li>
+          </ul>
+        </div>
+        <!-- Connector 3 -->
+        <div class="pl-connector">
+          <div class="pl-conn-line">
+            <div class="pl-conn-dash"></div>
+            <div class="pl-conn-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 1l6 4-6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="pl-conn-label">store</div>
+        </div>
+        <!-- Node 4 -->
+        <div class="pl-node">
+          <div class="pl-node-top"><span class="pl-num">04</span></div>
+          <div class="pl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+          <div class="pl-node-title">Local Storage</div>
+          <ul class="pl-items">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>SQLite (docs + FTS5)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>Qdrant 256D shortlist</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>Qdrant 768D rerank</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>All file-backed</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Pipeline footer -->
+      <div class="pl-footer">
+        <div class="pl-fstat">
+          <div class="pl-fstat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div>
+            <div class="pl-fstat-v">~500ms end-to-end</div>
+            <div class="pl-fstat-l">Hybrid Vector + BM25 · 70/30 RRF split</div>
+          </div>
+        </div>
+        <div class="pl-fstat">
+          <div class="pl-fstat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div>
+            <div class="pl-fstat-v">100% in-process</div>
+            <div class="pl-fstat-l">No cloud · No Docker · File-backed</div>
+          </div>
+        </div>
+        <div class="pl-fstat">
+          <div class="pl-fstat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div>
+          <div>
+            <div class="pl-fstat-v">13 fact categories</div>
+            <div class="pl-fstat-l">identity · work · preferences · hobbies</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Callout -->
+  <div class="callout-wrap rv rv-up d3">
+    <div class="callout">
+      <div class="callout-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386z"/></svg></div>
+      <div>
+        <div class="callout-label">Hybrid Search Under the Hood</div>
+        <div class="callout-text">Cognis uses a two-stage Matryoshka vector search (256D shortlist → 768D rerank) fused with BM25 keyword matching via SQLite FTS5, combined using <strong>Reciprocal Rank Fusion</strong> at a 70/30 split — tuned from ablation studies for best recall accuracy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ §2  MEMORY TYPES ═══════════════════════════ -->
+<section class="s-mem" id="memory">
+  <div class="mem-header rv rv-up d1">
+    <div class="eyebrow light" style="font-size:10px;letter-spacing:.26em">02 · Three Memory Types, One API</div>
+    <h2 class="sec-title white" style="font-size:clamp(1.6rem,2.6vw,2.4rem);max-width:600px;margin-top:8px">Short-term context, long-term facts, and session-scoped threads — <em>all unified</em></h2>
+    <div class="rule" style="background:rgba(255,255,255,.18);margin-top:20px"></div>
+  </div>
+
+  <div class="mband st rv rv-fade d1">
+    <div class="mband-left">
+      <div class="mband-num">01</div>
+      <div class="mband-type">Short-Term</div>
+    </div>
+    <div class="mband-right">
+      <h3 class="mband-title">Short-Term Memory</h3>
+      <p class="mband-desc">Raw conversation messages scoped to the current session. Gives your agent full context of the ongoing thread without cross-contaminating other sessions. Perfect for multi-turn reasoning.</p>
+      <div class="mband-tags">
+        <span class="mtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Session-scoped</span>
+        <span class="mtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Real-time access</span>
+        <span class="mtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>No contamination</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mband lt rv rv-fade d2">
+    <div class="mband-left">
+      <div class="mband-num">02</div>
+      <div class="mband-type">Long-Term</div>
+    </div>
+    <div class="mband-right">
+      <h3 class="mband-title">Long-Term Memory</h3>
+      <p class="mband-desc">Everything the agent has ever learned about a user — preferences, identity, work, hobbies, past decisions. Persists across all sessions, surfaced via semantic + keyword search when relevant.</p>
+      <div class="mband-tags">
+        <span class="mtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Persists forever</span>
+        <span class="mtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Hybrid retrieval</span>
+        <span class="mtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>13 categories</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mband se rv rv-fade d3">
+    <div class="mband-left">
+      <div class="mband-num">03</div>
+      <div class="mband-type">Session Memory</div>
+    </div>
+    <div class="mband-right">
+      <h3 class="mband-title">Session Memory</h3>
+      <p class="mband-desc">Facts scoped by owner_id + agent_id + session_id. Multiple agents can serve the same user, each building its own memory context while sharing the user's core facts. Clean, no cross-contamination.</p>
+      <div class="mband-tags">
+        <span class="mtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Triple scoping</span>
+        <span class="mtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Multi-agent</span>
+        <span class="mtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Isolated context</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mem-callout-wrap rv rv-up d4">
+    <div class="mem-callout">
+      <div class="mem-callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <div>
+        <div class="mem-callout-label">Memory Scoping</div>
+        <div class="mem-callout-text">Every memory entry is scoped by <strong>owner_id + agent_id + session_id</strong> — mirroring Lyzr's hosted platform. This means you get the same clean memory isolation in your local dev environment that you'd expect in production.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ §3  QUICKSTART ══════════════════════════════ -->
+<section class="s-quick" id="quick">
+  <div class="quick-bg" aria-hidden="true">03</div>
+  <div class="quick-grid">
+    <!-- Left: copy + steps -->
+    <div>
+      <div class="quick-eyebrow rv rv-fade d1"><span>03 · Spin Up in 3 Lines of Python</span></div>
+      <h2 class="quick-h2 rv rv-up d2">From zero to <em>memory</em><br>in under a minute</h2>
+      <p class="quick-p rv rv-up d3">Install the package, initialize with your user ID, and start adding conversations. Cognis handles everything else — fact extraction, storage, deduplication, and retrieval.</p>
+      <div class="steps rv rv-up d3">
+        <div class="step">
+          <span class="step-num">01 · Zero Infrastructure</span>
+          <div class="step-title">Everything runs in-process</div>
+          <div class="step-desc">Qdrant runs in local file-backed mode. SQLite is built-in. No servers to spin up, no Docker Compose, no cloud accounts needed.</div>
+        </div>
+        <div class="step">
+          <span class="step-num">02 · Intelligent Extraction</span>
+          <div class="step-title">ADD, UPDATE, or DELETE — automatically</div>
+          <div class="step-desc">LLM-powered fact extraction automatically decides whether to ADD, UPDATE, or DELETE memories — keeping long-term knowledge accurate and de-duplicated without manual intervention.</div>
+        </div>
+        <div class="step">
+          <span class="step-num">03 · Framework Agnostic</span>
+          <div class="step-title">Works with any agent framework</div>
+          <div class="step-desc">Works with CrewAI, LangChain, custom agents, or raw API calls. Also available natively in Lyzr Agent Studio with one-click activation.</div>
+        </div>
+      </div>
+    </div>
+    <!-- Right: sticky terminal -->
+    <div class="rv rv-scale d2" style="opacity:1!important;transform:none!important">
+      <div class="terminal">
+        <div class="term-bar">
+          <div class="term-dots"><div class="tdot r"></div><div class="tdot y"></div><div class="tdot g"></div></div>
+          <span class="tfile">quickstart.py</span>
+        </div>
+        <div class="term-body">
+          <pre><span class="cm"># Step 1 — Install (terminal)</span>
+<span class="cm"># pip install lyzr-cognis</span>
+
+<span class="hl"><span class="kw">from</span> cognis <span class="kw">import</span> Cognis           <span class="cm"># line 1</span></span>
+<span class="hl">m = <span class="fn">Cognis</span>(<span class="st">owner_id</span>=<span class="st">"user_1"</span>)       <span class="cm"># line 2 — initialize</span></span>
+<span class="hl">m.<span class="fn">add</span>([{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"I love sushi and I work at Google"</span>}])  <span class="cm"># line 3</span></span>
+
+<span class="cm"># Retrieve relevant context for a query</span>
+context = m.<span class="fn">get_context</span>(messages)
+results = m.<span class="fn">search</span>(<span class="st">"What are the user's food preferences?"</span>)
+
+<span class="cm"># Full API — just 6 methods, that's it</span>
+m.<span class="fn">add</span>(messages)           <span class="cm"># extract &amp; store facts from conversation</span>
+m.<span class="fn">get</span>(memory_id)         <span class="cm"># retrieve a specific memory</span>
+m.<span class="fn">search</span>(query)          <span class="cm"># semantic + keyword hybrid search</span>
+m.<span class="fn">delete</span>(memory_id)      <span class="cm"># remove a memory</span>
+m.<span class="fn">get_context</span>(messages)  <span class="cm"># get formatted context string for your prompt</span>
+m.<span class="fn">clear</span>()                <span class="cm"># wipe all memories for this owner</span></pre>
+        </div>
+        <div class="term-foot">
+          <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>~500ms search</div>
+          <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>MIT License</div>
+          <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>6 methods</div>
+          <div class="tpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>3 deps</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ §4  BENCHMARKS ══════════════════════════════ -->
+<section class="s-bench" id="bench">
+  <div class="bench-glow"></div>
+  <div class="bench-inner">
+    <div class="bench-label rv rv-fade d1">
+      <span>04 · Benchmark Performance</span>
+      <div class="bench-label-line"></div>
+    </div>
+    <div class="bench-head rv rv-up d1">
+      <div>
+        <h2 class="bench-h2">Benchmark <em>Performance</em></h2>
+      </div>
+      <p class="bench-sub">Cognis vs. SuperMemory, Zep/Graphiti, Full-Context, Mem0, and OpenAI — on LongMemEval &amp; LoCoMo. All models tested with GPT-4.1. Higher is better.</p>
+    </div>
+
+
+    <!-- Shared legend -->
+    <div class="bench-legend rv rv-fade d2">
+      <div class="bleg"><div class="bleg-swatch c0"></div>Lyzr Cognis</div>
+      <div class="bleg"><div class="bleg-swatch c1"></div>SuperMemory / Mem0</div>
+      <div class="bleg"><div class="bleg-swatch c2"></div>Zep / OpenAI</div>
+      <div class="bleg"><div class="bleg-swatch c3"></div>Full-Context (GPT-4.1)</div>
+    </div>
+
+    <!-- Tab switcher -->
+    <div class="bench-tabs rv rv-fade d2">
+      <button class="btab active" onclick="cognisSwitch('lme',this)">LongMemEval</button>
+      <button class="btab" onclick="cognisSwitch('loc',this)">LoCoMo</button>
+    </div>
+
+    <!-- ── PANEL 1: LongMemEval ── -->
+    <div class="bench-panel active" id="bp-lme">
+      <div class="gbar-wrap" id="lme-chart">
+        <div class="gbar-title">LongMemEval Benchmark</div>
+        <div class="gbar-sub">All systems tested with GPT-4.1 &middot; Higher is better &middot; Source: Lyzr internal evaluation</div>
+        <div class="gbar-group">
+          <div class="gbar-group-label">SS-User <span class="gbar-win">&#9733; #1 &middot; 100%</span></div>
+          <div class="gbar-rows">
+            <div class="gbar-row"><span class="gbar-row-name">Lyzr Cognis</span><div class="gbar-track"><div class="gbar-fill c0" data-pct="100"></div></div><span class="gbar-val c0">100%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">SuperMemory</span><div class="gbar-track"><div class="gbar-fill c1" data-pct="86"></div></div><span class="gbar-val c1">~86%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Zep/Graphiti</span><div class="gbar-track"><div class="gbar-fill c2" data-pct="72"></div></div><span class="gbar-val c2">~72%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Full-Context</span><div class="gbar-track"><div class="gbar-fill c3" data-pct="68"></div></div><span class="gbar-val c3">~68%</span></div>
+          </div>
+        </div>
+        <div class="gbar-group">
+          <div class="gbar-group-label">SS-Assistant <span class="gbar-win">&#9733; #1 &middot; 87.5%</span></div>
+          <div class="gbar-rows">
+            <div class="gbar-row"><span class="gbar-row-name">Lyzr Cognis</span><div class="gbar-track"><div class="gbar-fill c0" data-pct="87.5"></div></div><span class="gbar-val c0">87.5%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">SuperMemory</span><div class="gbar-track"><div class="gbar-fill c1" data-pct="85"></div></div><span class="gbar-val c1">~85%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Zep/Graphiti</span><div class="gbar-track"><div class="gbar-fill c2" data-pct="68"></div></div><span class="gbar-val c2">~68%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Full-Context</span><div class="gbar-track"><div class="gbar-fill c3" data-pct="82"></div></div><span class="gbar-val c3">~82%</span></div>
+          </div>
+        </div>
+        <div class="gbar-group">
+          <div class="gbar-group-label">SS-Preference <span class="gbar-win">&#9733; #1 &middot; 93.3%</span></div>
+          <div class="gbar-rows">
+            <div class="gbar-row"><span class="gbar-row-name">Lyzr Cognis</span><div class="gbar-track"><div class="gbar-fill c0" data-pct="93.3"></div></div><span class="gbar-val c0">93.3%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">SuperMemory</span><div class="gbar-track"><div class="gbar-fill c1" data-pct="58"></div></div><span class="gbar-val c1">~58%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Zep/Graphiti</span><div class="gbar-track"><div class="gbar-fill c2" data-pct="44"></div></div><span class="gbar-val c2">~44%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Full-Context</span><div class="gbar-track"><div class="gbar-fill c3" data-pct="22"></div></div><span class="gbar-val c3">~22%</span></div>
+          </div>
+        </div>
+        <div class="gbar-group">
+          <div class="gbar-group-label">Knowledge Update <span class="gbar-win">&#9733; #1 &middot; 92.3%</span></div>
+          <div class="gbar-rows">
+            <div class="gbar-row"><span class="gbar-row-name">Lyzr Cognis</span><div class="gbar-track"><div class="gbar-fill c0" data-pct="92.3"></div></div><span class="gbar-val c0">92.3%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">SuperMemory</span><div class="gbar-track"><div class="gbar-fill c1" data-pct="83"></div></div><span class="gbar-val c1">~83%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Zep/Graphiti</span><div class="gbar-track"><div class="gbar-fill c2" data-pct="68"></div></div><span class="gbar-val c2">~68%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Full-Context</span><div class="gbar-track"><div class="gbar-fill c3" data-pct="62"></div></div><span class="gbar-val c3">~62%</span></div>
+          </div>
+        </div>
+        <div class="gbar-group">
+          <div class="gbar-group-label">Temporal Reasoning <span class="gbar-win">&#9733; #1 &middot; 84.2%</span></div>
+          <div class="gbar-rows">
+            <div class="gbar-row"><span class="gbar-row-name">Lyzr Cognis</span><div class="gbar-track"><div class="gbar-fill c0" data-pct="84.2"></div></div><span class="gbar-val c0">84.2%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">SuperMemory</span><div class="gbar-track"><div class="gbar-fill c1" data-pct="76"></div></div><span class="gbar-val c1">~76%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Zep/Graphiti</span><div class="gbar-track"><div class="gbar-fill c2" data-pct="62"></div></div><span class="gbar-val c2">~62%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Full-Context</span><div class="gbar-track"><div class="gbar-fill c3" data-pct="55"></div></div><span class="gbar-val c3">~55%</span></div>
+          </div>
+        </div>
+        <div class="gbar-group">
+          <div class="gbar-group-label">Multi-Session <span class="gbar-win">&#9733; #1 &middot; 86.5%</span></div>
+          <div class="gbar-rows">
+            <div class="gbar-row"><span class="gbar-row-name">Lyzr Cognis</span><div class="gbar-track"><div class="gbar-fill c0" data-pct="86.5"></div></div><span class="gbar-val c0">86.5%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">SuperMemory</span><div class="gbar-track"><div class="gbar-fill c1" data-pct="72"></div></div><span class="gbar-val c1">~72%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Zep/Graphiti</span><div class="gbar-track"><div class="gbar-fill c2" data-pct="58"></div></div><span class="gbar-val c2">~58%</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Full-Context</span><div class="gbar-track"><div class="gbar-fill c3" data-pct="50"></div></div><span class="gbar-val c3">~50%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="bench-stats-row">
+        <div class="bstat-pill"><div class="bstat-val">100<span>%</span></div><div class="bstat-key">SS-User Score</div><div class="bstat-src">LongMemEval &middot; GPT-4.1</div></div>
+        <div class="bstat-pill"><div class="bstat-val">93.3<span>%</span></div><div class="bstat-key">SS-Preference</div><div class="bstat-src">+35pt vs nearest rival</div></div>
+        <div class="bstat-pill"><div class="bstat-val">92.3<span>%</span></div><div class="bstat-key">Knowledge Update</div><div class="bstat-src">Highest in class</div></div>
+        <div class="bstat-pill"><div class="bstat-val">6<span>/6</span></div><div class="bstat-key">Categories Won</div><div class="bstat-src">All 6 dimensions</div></div>
+      </div>
+    </div>
+
+    <!-- ── PANEL 2: LoCoMo ── -->
+    <div class="bench-panel" id="bp-loc">
+      <div class="gbar-wrap" id="loc-chart">
+        <div class="gbar-title">LoCoMo Benchmark</div>
+        <div class="gbar-sub">Long-context conversational memory &middot; vs Zep, OpenAI, Mem0 &middot; Higher is better</div>
+        <div class="gbar-group">
+          <div class="gbar-group-label">Single Hop <span class="gbar-win">&#9733; #1 &middot; 71.99</span></div>
+          <div class="gbar-rows">
+            <div class="gbar-row"><span class="gbar-row-name">Lyzr Cognis</span><div class="gbar-track"><div class="gbar-fill c0" data-pct="84"></div></div><span class="gbar-val c0">71.99</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Zep</span><div class="gbar-track"><div class="gbar-fill c2" data-pct="70"></div></div><span class="gbar-val c2">~60</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">OpenAI</span><div class="gbar-track"><div class="gbar-fill c3" data-pct="75"></div></div><span class="gbar-val c3">~64</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Mem0</span><div class="gbar-track"><div class="gbar-fill c1" data-pct="79"></div></div><span class="gbar-val c1">~68</span></div>
+          </div>
+        </div>
+        <div class="gbar-group">
+          <div class="gbar-group-label">Multi-Hop <span class="gbar-win">&#9733; #1 &middot; 51.04</span></div>
+          <div class="gbar-rows">
+            <div class="gbar-row"><span class="gbar-row-name">Lyzr Cognis</span><div class="gbar-track"><div class="gbar-fill c0" data-pct="60"></div></div><span class="gbar-val c0">51.04</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Zep</span><div class="gbar-track"><div class="gbar-fill c2" data-pct="58"></div></div><span class="gbar-val c2">~49</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">OpenAI</span><div class="gbar-track"><div class="gbar-fill c3" data-pct="47"></div></div><span class="gbar-val c3">~40</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Mem0</span><div class="gbar-track"><div class="gbar-fill c1" data-pct="43"></div></div><span class="gbar-val c1">~37</span></div>
+          </div>
+        </div>
+        <div class="gbar-group">
+          <div class="gbar-group-label">Open Domain <span class="gbar-win">&#9733; #1 &middot; 85.85 &middot; Largest Lead</span></div>
+          <div class="gbar-rows">
+            <div class="gbar-row"><span class="gbar-row-name">Lyzr Cognis</span><div class="gbar-track"><div class="gbar-fill c0" data-pct="100"></div></div><span class="gbar-val c0">85.85</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Zep</span><div class="gbar-track"><div class="gbar-fill c2" data-pct="79"></div></div><span class="gbar-val c2">~68</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">OpenAI</span><div class="gbar-track"><div class="gbar-fill c3" data-pct="42"></div></div><span class="gbar-val c3">~36</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Mem0</span><div class="gbar-track"><div class="gbar-fill c1" data-pct="74"></div></div><span class="gbar-val c1">~63</span></div>
+          </div>
+        </div>
+        <div class="gbar-group">
+          <div class="gbar-group-label">Temporal Reasoning <span class="gbar-win">&#9733; #1 &middot; 77.26</span></div>
+          <div class="gbar-rows">
+            <div class="gbar-row"><span class="gbar-row-name">Lyzr Cognis</span><div class="gbar-track"><div class="gbar-fill c0" data-pct="90"></div></div><span class="gbar-val c0">77.26</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Zep</span><div class="gbar-track"><div class="gbar-fill c2" data-pct="72"></div></div><span class="gbar-val c2">~62</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">OpenAI</span><div class="gbar-track"><div class="gbar-fill c3" data-pct="55"></div></div><span class="gbar-val c3">~47</span></div>
+            <div class="gbar-row"><span class="gbar-row-name">Mem0</span><div class="gbar-track"><div class="gbar-fill c1" data-pct="64"></div></div><span class="gbar-val c1">~55</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="bench-stats-row">
+        <div class="bstat-pill"><div class="bstat-val">85.85</div><div class="bstat-key">Open Domain</div><div class="bstat-src">LoCoMo &middot; Best score</div></div>
+        <div class="bstat-pill"><div class="bstat-val">77.26</div><div class="bstat-key">Temporal Reasoning</div><div class="bstat-src">+15pt vs Mem0</div></div>
+        <div class="bstat-pill"><div class="bstat-val">71.99</div><div class="bstat-key">Single Hop</div><div class="bstat-src">Highest in class</div></div>
+        <div class="bstat-pill"><div class="bstat-val">4<span>/4</span></div><div class="bstat-key">Categories Won</div><div class="bstat-src">All 4 LoCoMo tasks</div></div>
+      </div>
+    </div>
+
+    <div class="bench-cta rv rv-up d3">
+      <div>
+        <h3>Try Cognis <em>in Agent Studio</em></h3>
+        <p>See the benchmarks live. Cognis is natively integrated as the default memory provider — available the moment you create an agent. No configuration needed.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="https://studio.lyzr.ai" class="btn primary">Try in Agent Studio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="https://docs.lyzr.ai/lyzr-adk/memory/cognis-overview" class="btn ghost">Read the Docs →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ §5  COMPARISON TABLE ════════════════════════ -->
+<section class="s-cmp" id="compare">
+  <div class="cmp-inner">
+    <div class="cmp-head">
+      <div>
+        <div class="eyebrow primary rv rv-fade d1">05 · Feature Comparison</div>
+        <!-- ★ Primary colour heading as requested -->
+        <h2 class="cmp-h2 rv rv-up d2">How Cognis <em>Stacks Up</em></h2>
+        <div class="rule rv rv-fade d3"></div>
+      </div>
+      <p class="cmp-sub rv rv-up d2">Feature comparison against leading memory providers — Mem0, Zep/Graphiti, and SuperMemory — across infrastructure, speed, accuracy, and privacy.</p>
+    </div>
+
+    <div class="tbl-wrap rv rv-scale d2">
+      <table class="ctbl">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="cog-col"><span style="display:inline-flex;align-items:center;gap:6px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Lyzr Cognis</span></th>
+            <th>Mem0</th>
+            <th>Zep / Graphiti</th>
+            <th>SuperMemory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Infrastructure Required</td>
+            <td class="cog-col"><span class="tbadge best"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Zero — pip install</span></td>
+            <td><span class="tbadge mid">Docker / Cloud</span></td>
+            <td><span class="tbadge mid">Docker required</span></td>
+            <td><span class="tbadge bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cloud SaaS only</span></td>
+          </tr>
+          <tr>
+            <td>Search Method</td>
+            <td class="cog-col"><span class="tbadge best"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Hybrid (Vector + BM25)</span></td>
+            <td><span class="tbadge mid">Vector only</span></td>
+            <td><span class="tbadge mid">Graph + Vector</span></td>
+            <td><span class="tbadge mid">Vector only</span></td>
+          </tr>
+          <tr>
+            <td>Temporal Reasoning</td>
+            <td class="cog-col"><span class="tbadge best"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Built-in (84.2%)</span></td>
+            <td><span class="tbadge mid">Limited</span></td>
+            <td><span class="tbadge mid">Partial</span></td>
+            <td><span class="tbadge bad">Not supported</span></td>
+          </tr>
+          <tr>
+            <td>Fact Update (ADD/UPDATE/DELETE)</td>
+            <td class="cog-col"><span class="tbadge best"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Automatic via LLM</span></td>
+            <td><span class="tbadge good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Yes</span></td>
+            <td><span class="tbadge mid">Partial</span></td>
+            <td><span class="tbadge mid">Add only</span></td>
+          </tr>
+          <tr>
+            <td>Open Source</td>
+            <td class="cog-col"><span class="tbadge pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>MIT License</span></td>
+            <td><span class="tbadge good">Apache 2.0</span></td>
+            <td><span class="tbadge good">Open Source</span></td>
+            <td><span class="tbadge bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Closed</span></td>
+          </tr>
+          <tr>
+            <td>Session Scoping</td>
+            <td class="cog-col"><span class="tbadge best"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>owner + agent + session</span></td>
+            <td><span class="tbadge mid">user + agent</span></td>
+            <td><span class="tbadge mid">user-scoped</span></td>
+            <td><span class="tbadge mid">user-scoped</span></td>
+          </tr>
+          <tr>
+            <td>Lyzr Studio Integration</td>
+            <td class="cog-col"><span class="tbadge best"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Native — Default provider</span></td>
+            <td><span class="tbadge bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>No</span></td>
+            <td><span class="tbadge bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>No</span></td>
+            <td><span class="tbadge bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>No</span></td>
+          </tr>
+          <tr>
+            <td>Data Privacy</td>
+            <td class="cog-col"><span class="tbadge best"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>100% local / on-prem</span></td>
+            <td><span class="tbadge mid">Cloud by default</span></td>
+            <td><span class="tbadge mid">Configurable</span></td>
+            <td><span class="tbadge bad">Cloud only</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ §6  PLATFORM ════════════════════════════════ -->
+<section class="s-plat" id="platform">
+  <div class="plat-bg" aria-hidden="true">Studio</div>
+  <div class="plat-grid">
+    <div>
+      <div class="plat-eyebrow rv rv-fade d1"><span>06 · Lyzr Agent Studio · ADLC</span></div>
+      <h2 class="plat-h2 rv rv-up d2">Memory built into your entire<br><em>Agent Development Lifecycle</em></h2>
+      <div class="rule rv rv-fade d3"></div>
+      <p class="plat-p rv rv-up d3" style="margin-top:16px">Cognis is natively integrated into <strong>Lyzr Agent Studio</strong> as the default memory provider — available the moment you create an agent. No configuration, no API keys to wire up separately. It supports the full ADLC: from building and testing agents to deploying and monitoring them in production.</p>
+      <p class="plat-p rv rv-up d4">You also have the flexibility to switch to <strong>Lyzr Memory</strong> (balanced, short + long term) or bring your own AWS account with <strong>Amazon Bedrock AgentCore Memory</strong> — all from the same interface.</p>
+      <div class="plat-callout rv rv-up d4">
+        <div class="plat-callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77"/></svg></div>
+        <div>
+          <div class="pc-label">Works with CrewAI too</div>
+          <div class="pc-text">Already using CrewAI? Cognis has a dedicated cookbook at <strong>docs.lyzr.ai/cookbooks/cognis-crewai</strong> to drop persistent memory into your existing CrewAI pipelines in minutes.</div>
+        </div>
+      </div>
+    </div>
+    <div class="rv rv-right d2">
+      <div class="prov-list">
+        <div class="pcard def">
+          <div class="pcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div>
+            <div class="pcard-name">Lyzr Cognis</div>
+            <div class="pcard-desc">Production-grade · Matryoshka embeddings · SOTA benchmarks</div>
+          </div>
+          <span class="pcard-badge def"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>⭐ Default</span>
+        </div>
+        <div class="pcard">
+          <div class="pcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+          <div>
+            <div class="pcard-name">Lyzr Memory</div>
+            <div class="pcard-desc">Balanced provider · Short + long-term memory support</div>
+          </div>
+          <span class="pcard-badge rdy"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>✓ Ready</span>
+        </div>
+        <div class="pcard">
+          <div class="pcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+          <div>
+            <div class="pcard-name">Amazon Bedrock AgentCore</div>
+            <div class="pcard-desc">BYOM — Bring your own AWS account for agent memory</div>
+          </div>
+          <span class="pcard-badge set"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Setup</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ §7  CTA ══════════════════════════════════════ -->
+<section class="s-cta">
+  <div class="cta-glow"></div>
+  <div class="cta-ring"></div>
+  <div class="cta-ring2"></div>
+  <div class="cta-inner">
+    <span class="cta-icon rv rv-fade d1">✦</span>
+    <h2 class="cta-h rv rv-up d2">Give Your Agents<br>a <em>Memory Upgrade</em></h2>
+    <p class="cta-p rv rv-up d3">3 lines of Python. No Docker. No servers. Open source under MIT. Your agents will finally remember what matters.</p>
+    <div class="cta-btns rv rv-up d4">
+      <a href="https://github.com/Lyzr-Cognis/cognis" target="_blank" class="btn primary lg">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        View on GitHub →
+      </a>
+      <a href="https://docs.lyzr.ai/lyzr-adk/memory/cognis-overview" class="btn ghost lg">Read the Docs</a>
+      <a href="https://studio.lyzr.ai" class="btn ghost lg">Try in Agent Studio</a>
+    </div>
+    <p class="cta-note rv rv-fade d5">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      MIT License · 100% local · pip install lyzr-cognis · Zero Docker · Zero Servers
+    </p>
+  </div>
+</section>
+
+
+
+<script>
+// ── Scroll Reveal ─────────────────────────────────────────
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); rvObs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+// ── Navbar 3-state (identical to Jazon/Jeff) ──────────────
+const nav     = document.getElementById('nav');
+const navCtas = document.getElementById('nav-ctas');
+const navLinks = document.querySelectorAll('#nav-links a');
+const HERO_H  = window.innerHeight * 0.85;
+
+function updateNav() {
+  const y = scrollY;
+  const cls = y < 40 ? 'on-hero' : y < HERO_H ? 'on-dark' : 'on-light';
+  nav.className = 'nav ' + cls;
+  const dark = y < HERO_H;
+  navCtas.innerHTML = dark
+    ? `<a href="https://github.com/Lyzr-Cognis/cognis" target="_blank" class="btn ghost" style="font-size:12px;padding:8px 18px;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>GitHub</a><a href="https://studio.lyzr.ai" class="btn primary" style="font-size:12px;padding:8px 20px">Try Studio →</a>`
+    : `<a href="https://github.com/Lyzr-Cognis/cognis" target="_blank" class="btn outline" style="font-size:12px;padding:8px 18px">GitHub</a><a href="https://studio.lyzr.ai" class="btn primary" style="font-size:12px;padding:8px 20px">Try Studio →</a>`;
+}
+addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+// ── Active nav link ───────────────────────────────────────
+const sects = [...document.querySelectorAll('section[id]')];
+addEventListener('scroll', () => {
+  let cur = '';
+  sects.forEach(s => { if (scrollY >= s.offsetTop - 110) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+
+// ── Ticker duplicate ──────────────────────────────────────
+const t = document.getElementById('ticker');
+if (t) t.innerHTML += t.innerHTML;
+
+// ── Hero stat cells: staggered pop-in ─────────────────────
+document.querySelectorAll('.hstat').forEach((cell, i) => {
+  cell.style.opacity = '0';
+  cell.style.transform = 'translateY(14px)';
+  cell.style.transition = `opacity .6s ease ${0.5 + i * 0.1}s, transform .6s ease ${0.5 + i * 0.1}s`;
+  setTimeout(() => {
+    cell.style.opacity = '1';
+    cell.style.transform = 'none';
+  }, (0.5 + i * 0.1) * 1000);
+// ── WP/Elementor fallback: force reveal all rv elements after 1s ─────────
+setTimeout(function() {
+  document.querySelectorAll('#cognis-page .rv').forEach(function(el) {
+    el.classList.add('on');
+  });
+}, 800);
+
+});
+
+// ── Benchmark tab switcher ────────────────────────────────
+function cognisSwitch(id, btn) {
+  document.querySelectorAll('.btab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.bench-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const panel = document.getElementById('bp-' + id);
+  panel.classList.add('active');
+  setTimeout(() => animateBars(panel), 60);
+}
+function animateBars(container) {
+  container.querySelectorAll('.gbar-fill[data-pct]').forEach((b, i) => {
+    setTimeout(() => { b.style.width = b.dataset.pct + '%'; }, i * 40);
+  });
+}
+// ── Chart bars on scroll ──────────────────────────────────
+const bObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    animateBars(e.target);
+    e.target.querySelectorAll('.bar-fill[data-w]').forEach((b, i) => {
+      setTimeout(() => { b.style.width = b.dataset.w; }, i * 50);
+    });
+    bObs.unobserve(e.target);
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.gbar-wrap, .bchart').forEach(c => bObs.observe(c));
+
+// ── Pipeline nodes stagger on scroll ─────────────────────
+const pObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.pl-node').forEach((n, i) => {
+      n.style.opacity = '0';
+      n.style.transform = 'translateY(16px)';
+      setTimeout(() => {
+        n.style.transition = 'opacity .5s ease, transform .5s ease';
+        n.style.opacity = '1';
+        n.style.transform = 'none';
+      }, i * 100);
+    });
+    pObs.unobserve(e.target);
+  });
+}, { threshold: 0.15 });
+const pipe = document.querySelector('.pipeline');
+if (pipe) pObs.observe(pipe);
+
+// ── Hero orb cursor follow ────────────────────────────────
+const heroEl = document.querySelector('.hero');
+const orbB   = document.getElementById('hero-orb-b');
+if (heroEl && orbB) {
+  heroEl.addEventListener('mousemove', e => {
+    const r = heroEl.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+    const y = ((e.clientY - r.top)  / r.height * 100).toFixed(1);
+    orbB.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(107,76,76,.16), transparent 55%)`;
+  }, { passive: true });
+}
+</script>
+</div>
+<script>
+(function(){
+'use strict';
+
+// Apply scroll-behavior for Elementor compat
+document.documentElement.style.scrollBehavior = 'smooth';
+document.documentElement.style.scrollPaddingTop = '72px';
+
+// ── Scroll Reveal ─────────────────────────────────────────
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); rvObs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+document.querySelectorAll('#cognis-page .rv').forEach(el => rvObs.observe(el));
+
+// Navbar removed
+
+
+// ── Ticker duplicate ──────────────────────────────────────
+const t = document.getElementById('cognis-ticker');
+if (t) t.innerHTML += t.innerHTML;
+
+// ── Hero stat cells: staggered pop-in ─────────────────────
+document.querySelectorAll('#cognis-page .hstat').forEach((cell, i) => {
+  cell.style.opacity = '0';
+  cell.style.transform = 'translateY(14px)';
+  cell.style.transition = `opacity .6s ease ${0.5 + i * 0.1}s, transform .6s ease ${0.5 + i * 0.1}s`;
+  setTimeout(() => {
+    cell.style.opacity = '1';
+    cell.style.transform = 'none';
+  }, (0.5 + i * 0.1) * 1000);
+});
+
+// ── Benchmark tab switcher ────────────────────────────────
+window.cognisSwitch = function(id, btn) {
+  document.querySelectorAll('#cognis-page .btab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('#cognis-page .bench-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const panel = document.getElementById('bp-' + id);
+  panel.classList.add('active');
+  setTimeout(() => cognisAnimateBars(panel), 60);
+}
+function cognisAnimateBars(container) {
+  container.querySelectorAll('.gbar-fill[data-pct]').forEach((b, i) => {
+    setTimeout(() => { b.style.width = b.dataset.pct + '%'; }, i * 40);
+  });
+}
+// ── Chart bars on scroll ──────────────────────────────────
+const bObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    cognisAnimateBars(e.target);
+    e.target.querySelectorAll('.bar-fill[data-w]').forEach((b, i) => {
+      setTimeout(() => { b.style.width = b.dataset.w; }, i * 50);
+    });
+    bObs.unobserve(e.target);
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('#cognis-page .gbar-wrap, #cognis-page .bchart').forEach(c => bObs.observe(c));
+
+// ── Pipeline nodes stagger on scroll ─────────────────────
+const pObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.pl-node').forEach((n, i) => {
+      n.style.opacity = '0';
+      n.style.transform = 'translateY(16px)';
+      setTimeout(() => {
+        n.style.transition = 'opacity .5s ease, transform .5s ease';
+        n.style.opacity = '1';
+        n.style.transform = 'none';
+      }, i * 100);
+    });
+    pObs.unobserve(e.target);
+  });
+}, { threshold: 0.15 });
+const pipe = document.querySelector('#cognis-page .pipeline');
+if (pipe) pObs.observe(pipe);
+
+// ── Hero orb cursor follow ────────────────────────────────
+const heroEl = document.querySelector('#cognis-page .hero');
+const orbB   = document.getElementById('cognis-hero-orb-b');
+if (heroEl && orbB) {
+  heroEl.addEventListener('mousemove', e => {
+    const r = heroEl.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+    const y = ((e.clientY - r.top)  / r.height * 100).toFixed(1);
+    orbB.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(107,76,76,.16), transparent 55%)`;
+  }, { passive: true });
+}
+
+})();
+</script>
